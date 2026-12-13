@@ -2,7 +2,7 @@
 
 An AI agent that reads a machine learning notebook or script and finds the mistakes that make a model look better than it is.
 
-**Live demo:** not deployed yet (see [DEPLOYMENT.md](DEPLOYMENT.md))
+**Live demo:** https://ml-model-auditor-atkyt2r5hkk5ym95dzkkkt.streamlit.app/
 
 ![Findings from the built-in example](docs/report.png)
 

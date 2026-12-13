@@ -1,6 +1,6 @@
 # Launch drafts
 
-**Nothing here has been posted.** Before posting, replace `[APP_URL]`, open both links in a private browser window, and run the built-in example once.
+**Nothing here has been posted.** Before posting, open both links in a private browser window and run the built-in example once in AI agent mode.
 
 Post in one place first, fix what people trip over, then post in the next. Record replies in [FEEDBACK.md](FEEDBACK.md) and links in [RUBRIC.md](RUBRIC.md).
 
@@ -12,7 +12,7 @@ Use the channel meant for projects or feedback.
 >
 > You give it a notebook or .py file. It never runs your code. An agent picks which checks to run, then shows the exact lines behind each finding and a fix.
 >
-> Try it (there's a built-in example, no upload needed): [APP_URL]
+> Try it (there's a built-in example, no upload needed): https://ml-model-auditor-atkyt2r5hkk5ym95dzkkkt.streamlit.app/
 > Code: https://github.com/kc3953/ml-model-auditor
 >
 > I'd love to know: did it flag something that's actually fine, or miss something obvious? In AI mode your code goes to OpenAI, so please don't use anything confidential. There is a static mode that sends nothing to an AI provider.
@@ -29,7 +29,7 @@ Good fits are r/learnmachinelearning, or r/MachineLearning with the [P] tag. **R
 >
 > It doesn't execute your code, and it can miss things: custom training loops and code spread over several files are weak spots.
 >
-> - Try it with the built-in example: [APP_URL]
+> - Try it with the built-in example: https://ml-model-auditor-atkyt2r5hkk5ym95dzkkkt.streamlit.app/
 > - Code (MIT) and evaluation, including its misses: https://github.com/kc3953/ml-model-auditor
 >
 > I'm a grad student and want to know where it fails. False alarms are the most useful thing you can send me.
@@ -40,7 +40,7 @@ Show HN is for things people can try, so post only once the app is live. Stay ar
 
 **Title:** Show HN: ML Model Auditor – find data leakage in notebooks without running them
 
-**URL:** [APP_URL]
+**URL:** https://ml-model-auditor-atkyt2r5hkk5ym95dzkkkt.streamlit.app/
 
 **First comment:**
 

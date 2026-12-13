@@ -24,6 +24,11 @@ FIX = {
 }
 
 
+def _fix(e) -> str:
+    """The same advice, worded for hand-written statistics such as `df.fillna(df.mean())`."""
+    return FIX[e.role].format("the statistic" if e.name.startswith("A column statistic") else e.name)
+
+
 def check_leakage(ctx: Context, target_column: str | None = None) -> ToolResult:
     a, f, limits = ctx.analysis, Findings("leakage"), base_limitations(ctx)
     downstream = [e for e in a.events if e.kind in ("split", "cv") or (e.kind == "fit" and e.role in ("model", "search"))]
@@ -37,13 +42,13 @@ def check_leakage(ctx: Context, target_column: str | None = None) -> ToolResult:
         sees_all = "full" in e.tags or ("train" in e.tags and e.rows & {"test"})
         if sees_all and users and holdout:
             cut = next((d for d in users if d.kind in ("split", "cv")), users[0])
-            f.add(issue, title.format(e.name), severity, "confirmed", [ev(e), ev(cut)], why, FIX[e.role].format(e.name))
+            f.add(issue, title.format(e.name), severity, "confirmed", [ev(e), ev(cut)], why, _fix(e))
         elif e.rows == {"train"} and any(d.kind == "cv" for d in users):
             cut = next(d for d in users if d.kind == "cv")
             f.add(issue + "_cv", f"{e.name} is fitted on all training rows before cross-validation",
                   "High" if e.role in ("select", "resample") else "Low", "confirmed", [ev(e), ev(cut)],
                   "Each validation fold already influenced this step, so cross-validation scores are optimistic. The held-out test set is unaffected.",
-                  FIX[e.role].format(e.name))
+                  _fix(e))
         elif e.rows == {"test"}:
             f.add("preprocessing_fit_on_test", f"{e.name} is fitted on the test set", "Medium", "confirmed", ev(e),
                   "Training and test data end up on different scales, and test statistics leak into the evaluation.",

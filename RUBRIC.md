@@ -5,7 +5,7 @@ Status on 2026-12-13. **Done** means verified. **Needs you** means only the proj
 | Criterion | Points | Status |
 |---|---|---|
 | Built | 1 | Done |
-| Shipped | 2 | Ready to deploy; **deployment and an outside user need you** |
+| Shipped | 2 | Deployed; **AI agent key and an outside user need you** |
 | Launch | 1 | Drafts written; **posting needs you** |
 | Listen | 1 | Form and templates ready; **real feedback and a resulting change need you** |
 
@@ -23,7 +23,7 @@ Status on 2026-12-13. **Done** means verified. **Needs you** means only the proj
 | Required | Evidence | Status |
 |---|---|---|
 | Deployment configuration | [`requirements.txt`](requirements.txt), [`.streamlit/config.toml`](.streamlit/config.toml), [DEPLOYMENT.md](DEPLOYMENT.md) | Done |
-| Public deployment | Link: _add here_ | **Needs you** |
+| Public deployment | https://ml-model-auditor-atkyt2r5hkk5ym95dzkkkt.streamlit.app/ | Live and tested logged out in static mode on 2026-12-13. **Needs you:** AI agent mode is off until the app's secrets are set |
 | Runs for someone who is not the author | Acceptance test in [DEPLOYMENT.md](DEPLOYMENT.md); who, when and result: _add here_ | **Needs you:** ask one or two classmates |
 
 ## Launch (1 point)
