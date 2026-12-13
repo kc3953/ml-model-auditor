@@ -1,0 +1,144 @@
+{
+  "summary": {
+    "date": "2026-12-13",
+    "benchmark": "held-out",
+    "mode": "static checks only",
+    "audits": 6,
+    "precision": 1.0,
+    "recall": 0.5,
+    "true_positives": 2,
+    "false_positives": 0,
+    "missed": 2,
+    "completion_rate": 1.0
+  },
+  "rows": [
+    {
+      "run": 1,
+      "case": "h1_sound_boosting",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "h2_sound_text",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "h3_vectorizer_before_cv",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Vectorizer fitted before cross-validation"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "h4_patient_rows",
+      "completed": true,
+      "expected": 1,
+      "hits": [],
+      "missed": [
+        "Same patient in train and test"
+      ],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "h5_early_stop_on_test",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Early stopping on the test set"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "h6_target_encoding",
+      "completed": true,
+      "expected": 1,
+      "hits": [],
+      "missed": [
+        "Target encoding before CV"
+      ],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    }
+  ]
+}

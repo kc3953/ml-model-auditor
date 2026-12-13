@@ -1,0 +1,882 @@
+{
+  "summary": {
+    "date": "2026-12-13",
+    "benchmark": "main",
+    "mode": "agent (gpt-6-luna)",
+    "audits": 39,
+    "precision": 0.918,
+    "recall": 1.0,
+    "true_positives": 45,
+    "false_positives": 4,
+    "missed": 0,
+    "completion_rate": 1.0,
+    "median_latency_s": 4.7,
+    "max_latency_s": 10.4,
+    "mean_input_tokens": 3366,
+    "mean_output_tokens": 729,
+    "mean_cost_usd": 0.00044,
+    "total_cost_usd": 0.0171
+  },
+  "rows": [
+    {
+      "run": 1,
+      "case": "demo_churn",
+      "completed": true,
+      "expected": 4,
+      "hits": [
+        "Accuracy only on imbalanced classes",
+        "Imputation before split",
+        "Scaling before split",
+        "retention_call_made leaks the outcome"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "inspect_dataset",
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 4396,
+      "cached_tokens": 1503,
+      "output_tokens": 1400,
+      "latency_s": 10.4,
+      "estimated_cost_usd": 0.0010043300000000001
+    },
+    {
+      "run": 1,
+      "case": "01_preprocessing_leak",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Scaling before split"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3347,
+      "cached_tokens": 2438,
+      "output_tokens": 551,
+      "latency_s": 4.4,
+      "estimated_cost_usd": 0.00039077999999999997
+    },
+    {
+      "run": 1,
+      "case": "02_target_leak",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "loss_flag computed from target"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "inspect_dataset",
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3517,
+      "cached_tokens": 2489,
+      "output_tokens": 570,
+      "latency_s": 4.2,
+      "estimated_cost_usd": 0.00041269
+    },
+    {
+      "run": 1,
+      "case": "03_time_series",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Random split of time series"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "inspect_dataset",
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3553,
+      "cached_tokens": 2486,
+      "output_tokens": 1430,
+      "latency_s": 9.3,
+      "estimated_cost_usd": 0.00084656
+    },
+    {
+      "run": 1,
+      "case": "04_overfitting",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Train/test F1 gap"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3217,
+      "cached_tokens": 2385,
+      "output_tokens": 469,
+      "latency_s": 3.4,
+      "estimated_cost_usd": 0.00034155000000000003
+    },
+    {
+      "run": 1,
+      "case": "05_accuracy_imbalanced",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Accuracy only on imbalanced classes"
+      ],
+      "missed": [],
+      "false_positives": [
+        "[Medium, suspected, agent] Synthetic data cannot validate fraud-detection performance"
+      ],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3168,
+      "cached_tokens": 2374,
+      "output_tokens": 909,
+      "latency_s": 6.1,
+      "estimated_cost_usd": 0.00055764
+    },
+    {
+      "run": 1,
+      "case": "06_sound",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics",
+        "inspect_dataset"
+      ],
+      "input_tokens": 4195,
+      "cached_tokens": 2821,
+      "output_tokens": 661,
+      "latency_s": 4.9,
+      "estimated_cost_usd": 0.00049611
+    },
+    {
+      "run": 1,
+      "case": "07_oversample_before_split",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Oversampling before split"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3109,
+      "cached_tokens": 2370,
+      "output_tokens": 525,
+      "latency_s": 3.9,
+      "estimated_cost_usd": 0.0003601
+    },
+    {
+      "run": 1,
+      "case": "08_post_outcome_feature",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "autopsy_ordered is known only after death"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3029,
+      "cached_tokens": 2401,
+      "output_tokens": 602,
+      "latency_s": 4.5,
+      "estimated_cost_usd": 0.00038781
+    },
+    {
+      "run": 1,
+      "case": "09_manual_feature_selection",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Label correlation used to pick features before split"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 2883,
+      "cached_tokens": 2353,
+      "output_tokens": 523,
+      "latency_s": 3.7,
+      "estimated_cost_usd": 0.00033802999999999996
+    },
+    {
+      "run": 1,
+      "case": "10_sound_forecast",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3311,
+      "cached_tokens": 2486,
+      "output_tokens": 709,
+      "latency_s": 5.3,
+      "estimated_cost_usd": 0.00046186
+    },
+    {
+      "run": 1,
+      "case": "11_tuned_on_test",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "max_depth chosen on the test set"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3096,
+      "cached_tokens": 2390,
+      "output_tokens": 495,
+      "latency_s": 3.4,
+      "estimated_cost_usd": 0.000342
+    },
+    {
+      "run": 1,
+      "case": "12_wrong_metric_no_split",
+      "completed": true,
+      "expected": 2,
+      "hits": [
+        "Evaluated on training data",
+        "MSE for a classifier"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 2919,
+      "cached_tokens": 2263,
+      "output_tokens": 875,
+      "latency_s": 5.8,
+      "estimated_cost_usd": 0.00052573
+    },
+    {
+      "run": 2,
+      "case": "demo_churn",
+      "completed": true,
+      "expected": 4,
+      "hits": [
+        "Accuracy only on imbalanced classes",
+        "Imputation before split",
+        "Scaling before split",
+        "retention_call_made leaks the outcome"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "inspect_dataset",
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 4396,
+      "cached_tokens": 4390,
+      "output_tokens": 1328,
+      "latency_s": 8.8,
+      "estimated_cost_usd": 0.0007085
+    },
+    {
+      "run": 2,
+      "case": "01_preprocessing_leak",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Scaling before split"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3347,
+      "cached_tokens": 3341,
+      "output_tokens": 512,
+      "latency_s": 3.7,
+      "estimated_cost_usd": 0.00029001
+    },
+    {
+      "run": 2,
+      "case": "02_target_leak",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "loss_flag computed from target"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "inspect_dataset",
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3517,
+      "cached_tokens": 3511,
+      "output_tokens": 548,
+      "latency_s": 4.0,
+      "estimated_cost_usd": 0.00030971
+    },
+    {
+      "run": 2,
+      "case": "03_time_series",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Random split of time series"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "inspect_dataset",
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3553,
+      "cached_tokens": 3547,
+      "output_tokens": 735,
+      "latency_s": 5.7,
+      "estimated_cost_usd": 0.00040357
+    },
+    {
+      "run": 2,
+      "case": "04_overfitting",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Train/test F1 gap"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3257,
+      "cached_tokens": 2660,
+      "output_tokens": 551,
+      "latency_s": 4.5,
+      "estimated_cost_usd": 0.0003618
+    },
+    {
+      "run": 2,
+      "case": "05_accuracy_imbalanced",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Accuracy only on imbalanced classes"
+      ],
+      "missed": [],
+      "false_positives": [
+        "[High, suspected, agent] Synthetic classification data does not validate fraud detection"
+      ],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3168,
+      "cached_tokens": 2638,
+      "output_tokens": 776,
+      "latency_s": 5.8,
+      "estimated_cost_usd": 0.00046738
+    },
+    {
+      "run": 2,
+      "case": "06_sound",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "inspect_dataset",
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 4194,
+      "cached_tokens": 3468,
+      "output_tokens": 868,
+      "latency_s": 6.6,
+      "estimated_cost_usd": 0.00054128
+    },
+    {
+      "run": 2,
+      "case": "07_oversample_before_split",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Oversampling before split"
+      ],
+      "missed": [],
+      "false_positives": [
+        "[High, suspected, agent] Evaluation uses an artificially balanced test set"
+      ],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3109,
+      "cached_tokens": 3103,
+      "output_tokens": 815,
+      "latency_s": 5.8,
+      "estimated_cost_usd": 0.00043913
+    },
+    {
+      "run": 2,
+      "case": "08_post_outcome_feature",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "autopsy_ordered is known only after death"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3029,
+      "cached_tokens": 3023,
+      "output_tokens": 520,
+      "latency_s": 3.8,
+      "estimated_cost_usd": 0.00029083
+    },
+    {
+      "run": 2,
+      "case": "09_manual_feature_selection",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Label correlation used to pick features before split"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 2883,
+      "cached_tokens": 2877,
+      "output_tokens": 506,
+      "latency_s": 3.5,
+      "estimated_cost_usd": 0.00028237
+    },
+    {
+      "run": 2,
+      "case": "10_sound_forecast",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3311,
+      "cached_tokens": 3305,
+      "output_tokens": 624,
+      "latency_s": 4.7,
+      "estimated_cost_usd": 0.00034564999999999997
+    },
+    {
+      "run": 2,
+      "case": "11_tuned_on_test",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "max_depth chosen on the test set"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3096,
+      "cached_tokens": 3090,
+      "output_tokens": 444,
+      "latency_s": 3.9,
+      "estimated_cost_usd": 0.0002535
+    },
+    {
+      "run": 2,
+      "case": "12_wrong_metric_no_split",
+      "completed": true,
+      "expected": 2,
+      "hits": [
+        "Evaluated on training data",
+        "MSE for a classifier"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 2919,
+      "cached_tokens": 2913,
+      "output_tokens": 1046,
+      "latency_s": 7.0,
+      "estimated_cost_usd": 0.00055273
+    },
+    {
+      "run": 3,
+      "case": "demo_churn",
+      "completed": true,
+      "expected": 4,
+      "hits": [
+        "Accuracy only on imbalanced classes",
+        "Imputation before split",
+        "Scaling before split",
+        "retention_call_made leaks the outcome"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "inspect_dataset",
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 4396,
+      "cached_tokens": 3006,
+      "output_tokens": 1062,
+      "latency_s": 6.8,
+      "estimated_cost_usd": 0.00070006
+    },
+    {
+      "run": 3,
+      "case": "01_preprocessing_leak",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Scaling before split"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3347,
+      "cached_tokens": 3341,
+      "output_tokens": 489,
+      "latency_s": 3.9,
+      "estimated_cost_usd": 0.00027851
+    },
+    {
+      "run": 3,
+      "case": "02_target_leak",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "loss_flag computed from target"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "inspect_dataset",
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3517,
+      "cached_tokens": 3511,
+      "output_tokens": 600,
+      "latency_s": 4.1,
+      "estimated_cost_usd": 0.00033570999999999997
+    },
+    {
+      "run": 3,
+      "case": "03_time_series",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Random split of time series"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "inspect_dataset",
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3553,
+      "cached_tokens": 3547,
+      "output_tokens": 1247,
+      "latency_s": 8.3,
+      "estimated_cost_usd": 0.0006595700000000001
+    },
+    {
+      "run": 3,
+      "case": "04_overfitting",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Train/test F1 gap"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3217,
+      "cached_tokens": 3211,
+      "output_tokens": 489,
+      "latency_s": 3.8,
+      "estimated_cost_usd": 0.00027720999999999996
+    },
+    {
+      "run": 3,
+      "case": "05_accuracy_imbalanced",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Accuracy only on imbalanced classes"
+      ],
+      "missed": [],
+      "false_positives": [
+        "[Medium, suspected, agent] Synthetic data does not validate fraud-detection performance"
+      ],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 3168,
+      "cached_tokens": 2638,
+      "output_tokens": 783,
+      "latency_s": 5.8,
+      "estimated_cost_usd": 0.00047088
+    },
+    {
+      "run": 3,
+      "case": "06_sound",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "inspect_dataset",
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 4194,
+      "cached_tokens": 4188,
+      "output_tokens": 841,
+      "latency_s": 6.2,
+      "estimated_cost_usd": 0.00046298000000000004
+    },
+    {
+      "run": 3,
+      "case": "07_oversample_before_split",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Oversampling before split"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3109,
+      "cached_tokens": 3103,
+      "output_tokens": 573,
+      "latency_s": 4.7,
+      "estimated_cost_usd": 0.00031813
+    },
+    {
+      "run": 3,
+      "case": "08_post_outcome_feature",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "autopsy_ordered is known only after death"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3029,
+      "cached_tokens": 3023,
+      "output_tokens": 572,
+      "latency_s": 4.1,
+      "estimated_cost_usd": 0.00031683
+    },
+    {
+      "run": 3,
+      "case": "09_manual_feature_selection",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Label correlation used to pick features before split"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 2883,
+      "cached_tokens": 2877,
+      "output_tokens": 542,
+      "latency_s": 4.1,
+      "estimated_cost_usd": 0.00030037
+    },
+    {
+      "run": 3,
+      "case": "10_sound_forecast",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3311,
+      "cached_tokens": 3305,
+      "output_tokens": 754,
+      "latency_s": 4.9,
+      "estimated_cost_usd": 0.00041065
+    },
+    {
+      "run": 3,
+      "case": "11_tuned_on_test",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "max_depth chosen on the test set"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3096,
+      "cached_tokens": 3090,
+      "output_tokens": 479,
+      "latency_s": 3.3,
+      "estimated_cost_usd": 0.000271
+    },
+    {
+      "run": 3,
+      "case": "12_wrong_metric_no_split",
+      "completed": true,
+      "expected": 2,
+      "hits": [
+        "Evaluated on training data",
+        "MSE for a classifier"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 2919,
+      "cached_tokens": 2913,
+      "output_tokens": 1016,
+      "latency_s": 6.0,
+      "estimated_cost_usd": 0.00053773
+    }
+  ]
+}

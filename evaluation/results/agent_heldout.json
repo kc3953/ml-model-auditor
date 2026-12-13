@@ -1,0 +1,389 @@
+{
+  "summary": {
+    "date": "2026-12-13",
+    "benchmark": "held-out",
+    "mode": "agent (gpt-6-luna)",
+    "audits": 18,
+    "precision": 1.0,
+    "recall": 1.0,
+    "true_positives": 12,
+    "false_positives": 0,
+    "missed": 0,
+    "completion_rate": 1.0,
+    "median_latency_s": 3.9,
+    "max_latency_s": 5.5,
+    "mean_input_tokens": 3072,
+    "mean_output_tokens": 529,
+    "mean_cost_usd": 0.0003,
+    "total_cost_usd": 0.0054
+  },
+  "rows": [
+    {
+      "run": 1,
+      "case": "h1_sound_boosting",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics",
+        "check_overfitting"
+      ],
+      "input_tokens": 3382,
+      "cached_tokens": 2930,
+      "output_tokens": 468,
+      "latency_s": 3.4,
+      "estimated_cost_usd": 0.0003085
+    },
+    {
+      "run": 1,
+      "case": "h2_sound_text",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3050,
+      "cached_tokens": 3044,
+      "output_tokens": 400,
+      "latency_s": 3.1,
+      "estimated_cost_usd": 0.00023103999999999998
+    },
+    {
+      "run": 1,
+      "case": "h3_vectorizer_before_cv",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Vectorizer fitted before cross-validation"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3084,
+      "cached_tokens": 3078,
+      "output_tokens": 551,
+      "latency_s": 4.0,
+      "estimated_cost_usd": 0.00030688
+    },
+    {
+      "run": 1,
+      "case": "h4_patient_rows",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Same patient in train and test"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 2967,
+      "cached_tokens": 2961,
+      "output_tokens": 709,
+      "latency_s": 5.0,
+      "estimated_cost_usd": 0.00038470999999999997
+    },
+    {
+      "run": 1,
+      "case": "h5_early_stop_on_test",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Early stopping on the test set"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 2998,
+      "cached_tokens": 2992,
+      "output_tokens": 490,
+      "latency_s": 4.3,
+      "estimated_cost_usd": 0.00027551999999999996
+    },
+    {
+      "run": 1,
+      "case": "h6_target_encoding",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Target encoding before CV"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3003,
+      "cached_tokens": 2997,
+      "output_tokens": 637,
+      "latency_s": 5.1,
+      "estimated_cost_usd": 0.00034907
+    },
+    {
+      "run": 2,
+      "case": "h1_sound_boosting",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3301,
+      "cached_tokens": 3295,
+      "output_tokens": 368,
+      "latency_s": 3.2,
+      "estimated_cost_usd": 0.00021755
+    },
+    {
+      "run": 2,
+      "case": "h2_sound_text",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3050,
+      "cached_tokens": 3044,
+      "output_tokens": 365,
+      "latency_s": 3.4,
+      "estimated_cost_usd": 0.00021354
+    },
+    {
+      "run": 2,
+      "case": "h3_vectorizer_before_cv",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Vectorizer fitted before cross-validation"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3084,
+      "cached_tokens": 3078,
+      "output_tokens": 437,
+      "latency_s": 3.6,
+      "estimated_cost_usd": 0.00024988
+    },
+    {
+      "run": 2,
+      "case": "h4_patient_rows",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Same patient in train and test"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 2967,
+      "cached_tokens": 2961,
+      "output_tokens": 648,
+      "latency_s": 4.8,
+      "estimated_cost_usd": 0.00035421
+    },
+    {
+      "run": 2,
+      "case": "h5_early_stop_on_test",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Early stopping on the test set"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 2998,
+      "cached_tokens": 2992,
+      "output_tokens": 386,
+      "latency_s": 2.8,
+      "estimated_cost_usd": 0.00022352
+    },
+    {
+      "run": 2,
+      "case": "h6_target_encoding",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Target encoding before CV"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3003,
+      "cached_tokens": 2997,
+      "output_tokens": 797,
+      "latency_s": 5.5,
+      "estimated_cost_usd": 0.00042907
+    },
+    {
+      "run": 3,
+      "case": "h1_sound_boosting",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3301,
+      "cached_tokens": 3295,
+      "output_tokens": 445,
+      "latency_s": 3.4,
+      "estimated_cost_usd": 0.00025605
+    },
+    {
+      "run": 3,
+      "case": "h2_sound_text",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3050,
+      "cached_tokens": 3044,
+      "output_tokens": 345,
+      "latency_s": 2.9,
+      "estimated_cost_usd": 0.00020354
+    },
+    {
+      "run": 3,
+      "case": "h3_vectorizer_before_cv",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Vectorizer fitted before cross-validation"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3084,
+      "cached_tokens": 3078,
+      "output_tokens": 573,
+      "latency_s": 3.8,
+      "estimated_cost_usd": 0.00031788
+    },
+    {
+      "run": 3,
+      "case": "h4_patient_rows",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Same patient in train and test"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 2967,
+      "cached_tokens": 2961,
+      "output_tokens": 701,
+      "latency_s": 4.6,
+      "estimated_cost_usd": 0.00038071
+    },
+    {
+      "run": 3,
+      "case": "h5_early_stop_on_test",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Early stopping on the test set"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 2998,
+      "cached_tokens": 2992,
+      "output_tokens": 469,
+      "latency_s": 4.3,
+      "estimated_cost_usd": 0.00026502
+    },
+    {
+      "run": 3,
+      "case": "h6_target_encoding",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Target encoding before CV"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_metrics"
+      ],
+      "input_tokens": 3003,
+      "cached_tokens": 2997,
+      "output_tokens": 727,
+      "latency_s": 5.2,
+      "estimated_cost_usd": 0.00039407
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "_about": "Written before the first audit run. `expected`: planted issues; `at` lists cells/lines that count as the right place. `acceptable`: real but secondary issues, counted neither as hits nor as false positives.",
+  "cases": [
+    {"name": "demo_churn", "file": "examples/churn_flawed.ipynb", "csv": "examples/churn.csv",
+     "expected": [
+       {"issue": "Imputation before split", "category": "leakage", "at": ["Cell 4"]},
+       {"issue": "Scaling before split", "category": "leakage", "at": ["Cell 5"]},
+       {"issue": "retention_call_made leaks the outcome", "category": "leakage", "at": ["dataset", "Cell 4"], "mentions": "retention_call"},
+       {"issue": "Accuracy only on imbalanced classes", "category": "metrics", "at": ["Cell 8"]}],
+     "acceptable": []},
+    {"name": "01_preprocessing_leak", "file": "evaluation/cases/01_preprocessing_leak.ipynb",
+     "expected": [{"issue": "Scaling before split", "category": "leakage", "at": ["Cell 3"]}], "acceptable": []},
+    {"name": "02_target_leak", "file": "evaluation/cases/02_target_leak.ipynb", "csv": "evaluation/cases/02_target_leak.csv",
+     "expected": [{"issue": "loss_flag computed from target", "category": "leakage", "at": ["Cell 3"], "mentions": "loss_flag"}],
+     "acceptable": [{"category": "leakage", "mentions": "days_late"}]},
+    {"name": "03_time_series", "file": "evaluation/cases/03_time_series.ipynb", "csv": "evaluation/cases/03_time_series.csv",
+     "expected": [{"issue": "Random split of time series", "category": "validation", "at": ["Cell 4"]}], "acceptable": []},
+    {"name": "04_overfitting", "file": "evaluation/cases/04_overfitting.ipynb",
+     "expected": [{"issue": "Train/test F1 gap", "category": "overfitting", "at": ["Cell 4"]}], "acceptable": []},
+    {"name": "05_accuracy_imbalanced", "file": "evaluation/cases/05_accuracy_imbalanced.ipynb",
+     "expected": [{"issue": "Accuracy only on imbalanced classes", "category": "metrics", "at": ["Cell 4"]}], "acceptable": []},
+    {"name": "06_sound", "file": "evaluation/cases/06_sound.ipynb", "csv": "evaluation/cases/06_sound.csv", "expected": [], "acceptable": []},
+    {"name": "07_oversample_before_split", "file": "evaluation/cases/07_oversample_before_split.py",
+     "expected": [{"issue": "Oversampling before split", "category": "leakage", "at": ["line 11"]}], "acceptable": []},
+    {"name": "08_post_outcome_feature", "file": "evaluation/cases/08_post_outcome_feature.py",
+     "expected": [{"issue": "autopsy_ordered is known only after death", "category": "leakage", "at": ["line 12"], "mentions": "autopsy"}], "acceptable": []},
+    {"name": "09_manual_feature_selection", "file": "evaluation/cases/09_manual_feature_selection.py",
+     "expected": [{"issue": "Label correlation used to pick features before split", "category": "leakage", "at": ["line 8", "line 9"]}], "acceptable": []},
+    {"name": "10_sound_forecast", "file": "evaluation/cases/10_sound_forecast.py", "expected": [], "acceptable": []},
+    {"name": "11_tuned_on_test", "file": "evaluation/cases/11_tuned_on_test.py",
+     "expected": [{"issue": "max_depth chosen on the test set", "category": "leakage", "at": ["line 14", "line 16", "line 17", "line 18", "line 19"]}],
+     "acceptable": [{"category": "validation", "mentions": "validation"}]},
+    {"name": "12_wrong_metric_no_split", "file": "evaluation/cases/12_wrong_metric_no_split.py",
+     "expected": [
+       {"issue": "Evaluated on training data", "category": "validation", "at": ["line 10", "line 11", "line 12"]},
+       {"issue": "MSE for a classifier", "category": "metrics", "at": ["line 12"]}],
+     "acceptable": []}
+  ]
+}

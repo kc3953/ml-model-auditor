@@ -1,0 +1,16 @@
+{
+  "_about": "Held-out set, written after the first agent evaluation but before any audit of these files and before the prompt change. Same format as expected.json. One label was corrected after the first held-out run: the split in h4 is on line 11, not 10 or 12.",
+  "cases": [
+    {"name": "h1_sound_boosting", "file": "evaluation/heldout/h1_sound_boosting.py", "expected": [], "acceptable": []},
+    {"name": "h2_sound_text", "file": "evaluation/heldout/h2_sound_text.py", "expected": [], "acceptable": []},
+    {"name": "h3_vectorizer_before_cv", "file": "evaluation/heldout/h3_vectorizer_before_cv.py",
+     "expected": [{"issue": "Vectorizer fitted before cross-validation", "category": "leakage", "at": ["line 10", "line 14", "line 16"]}], "acceptable": []},
+    {"name": "h4_patient_rows", "file": "evaluation/heldout/h4_patient_rows.py",
+     "expected": [{"issue": "Same patient in train and test", "category": "validation", "at": ["line 1", "line 9", "line 11"]}],
+     "acceptable": [{"category": "leakage", "mentions": "patient"}]},
+    {"name": "h5_early_stop_on_test", "file": "evaluation/heldout/h5_early_stop_on_test.py",
+     "expected": [{"issue": "Early stopping on the test set", "category": "leakage", "at": ["line 12"]}], "acceptable": []},
+    {"name": "h6_target_encoding", "file": "evaluation/heldout/h6_target_encoding.py",
+     "expected": [{"issue": "Target encoding before CV", "category": "leakage", "at": ["line 8", "line 9"]}], "acceptable": []}
+  ]
+}

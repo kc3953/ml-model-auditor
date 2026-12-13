@@ -1,0 +1,302 @@
+{
+  "summary": {
+    "date": "2026-12-13",
+    "benchmark": "main",
+    "mode": "static checks only",
+    "audits": 13,
+    "precision": 1.0,
+    "recall": 0.867,
+    "true_positives": 13,
+    "false_positives": 0,
+    "missed": 2,
+    "completion_rate": 1.0
+  },
+  "rows": [
+    {
+      "run": 1,
+      "case": "demo_churn",
+      "completed": true,
+      "expected": 4,
+      "hits": [
+        "Accuracy only on imbalanced classes",
+        "Imputation before split",
+        "Scaling before split",
+        "retention_call_made leaks the outcome"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "01_preprocessing_leak",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Scaling before split"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "02_target_leak",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "loss_flag computed from target"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "03_time_series",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Random split of time series"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "04_overfitting",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Train/test F1 gap"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "05_accuracy_imbalanced",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Accuracy only on imbalanced classes"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "06_sound",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "07_oversample_before_split",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "Oversampling before split"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "08_post_outcome_feature",
+      "completed": true,
+      "expected": 1,
+      "hits": [],
+      "missed": [
+        "autopsy_ordered is known only after death"
+      ],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "09_manual_feature_selection",
+      "completed": true,
+      "expected": 1,
+      "hits": [],
+      "missed": [
+        "Label correlation used to pick features before split"
+      ],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "10_sound_forecast",
+      "completed": true,
+      "expected": 0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "11_tuned_on_test",
+      "completed": true,
+      "expected": 1,
+      "hits": [
+        "max_depth chosen on the test set"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    },
+    {
+      "run": 1,
+      "case": "12_wrong_metric_no_split",
+      "completed": true,
+      "expected": 2,
+      "hits": [
+        "Evaluated on training data",
+        "MSE for a classifier"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "tools": [
+        "check_leakage",
+        "check_validation",
+        "check_overfitting",
+        "check_metrics"
+      ],
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "latency_s": 0.0,
+      "estimated_cost_usd": null
+    }
+  ]
+}
