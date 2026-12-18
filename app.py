@@ -69,39 +69,51 @@ def feedback_section() -> None:
 
 
 def show(report) -> None:
+    """Short report: the most important fix first, then one expandable line per finding."""
     st.divider()
     st.header("Audit report")
     if report.mode == "static-fallback":
         st.warning(report.limitations[0])
     elif report.mode == "static-only":
         st.info("Static checks only. No AI agent was used for this report.")
-    # st.text avoids rendering model- or upload-supplied markup.
-    st.text(report.executive_summary)
-    if report.mode == "agent":
-        st.caption("Objective")
-        st.text(report.ml_objective)
-    for col, (sev, n) in zip(st.columns(5), report.counts().items()):
-        col.metric(sev, n)
+    counts = [f"{n} {sev}" for sev, n in report.counts().items() if n]
+    total = len(report.findings)
+    st.markdown(f"**{total} issue{'s' * (total != 1)} found**" + (f" ({', '.join(counts)})" if counts else ""))
 
-    if not report.findings:
-        st.success("No issues were found. See the limitations below for what could not be checked.")
-    for i, f in enumerate(report.findings):
+    if report.findings:
+        top = report.findings[0]  # findings are ranked by severity, confirmed first
         with st.container(border=True):
-            st.badge(f"{f.severity} · {f.status}", color=COLORS[f.severity])
-            st.markdown(f"**{safe(f.title)}**")
+            st.badge("Fix this first", icon=":material/priority_high:", color=COLORS[top.severity])
+            st.markdown(f"**{safe(top.title)}** ({safe(top.evidence[0].location)})")
+            st.markdown(safe(top.recommended_fix))
+    else:
+        st.success("No issues were found. See the limitations below for what could not be checked.")
+
+    with st.expander("Summary"):
+        # st.text avoids rendering model- or upload-supplied markup.
+        st.text(report.executive_summary)
+        if report.mode == "agent":
+            st.caption("Objective")
+            st.text(report.ml_objective)
+
+    if report.findings:
+        st.subheader("All findings")
+        st.caption("Click a finding to see the evidence, why it matters and how to fix it.")
+    for f in report.findings:
+        with st.expander(f":{COLORS[f.severity]}-badge[{f.severity}] {safe(f.title)} · {f.status}"):
             st.markdown(finding_markdown(f))
 
-    st.subheader("Limitations")
-    for item in report.limitations:
-        st.text("• " + item)
-    st.caption(DISCLAIMER)
+    with st.expander(f"Limitations ({len(report.limitations)})"):
+        for item in report.limitations:
+            st.text("• " + item)
     with st.expander("How the audit ran"):
         for c in report.tool_calls:
             st.text(f"{c.tool}({', '.join(f'{k}={v!r}' for k, v in c.arguments.items())}) → {c.outcome}")
         if report.mode == "agent":
             cost = f", about ${report.usage.estimated_cost_usd:.4f}" if report.usage.estimated_cost_usd is not None else ""
             st.text(f"{report.model}: {report.usage.input_tokens:,} input and {report.usage.output_tokens:,} output tokens, {report.usage.latency_s}s{cost}")
-    st.download_button("Download report (Markdown)", to_markdown(report), "ml_audit_report.md", "text/markdown")
+    st.caption(DISCLAIMER)
+    st.download_button("Download full report (Markdown)", to_markdown(report), "ml_audit_report.md", "text/markdown")
 
 
 st.set_page_config(page_title="ML Model Auditor", page_icon="🔎")
