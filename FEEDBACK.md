@@ -15,7 +15,32 @@ Answer at the bottom of the app, or open an issue in this repository. Please do 
 
 Real feedback only. Get permission before naming anyone; a role ("data science student") is enough.
 
-_None recorded yet._
+Answers are recorded as given. Three friends answered; the date each tried it and their roles were not recorded.
+
+### F1: friend of the author, collected by 2026-12-18, via the author (channel not recorded)
+- Ran it on: not recorded
+- Easy to use? Yes
+- Accurate and useful? Yes
+- Missed anything? No
+- Would be more useful if: N/A (no suggestion)
+- Evidence: original reply kept by the author
+
+### F2: friend of the author, collected by 2026-12-18, via the author (channel not recorded)
+- Ran it on: not recorded
+- Easy to use? Yes
+- Accurate and useful? Yes
+- Missed anything? No
+- Would be more useful if: better UI
+- Follow-up (asked what to change): "more user-friendly UI"
+- Evidence: original reply kept by the author
+
+### F3: friend of the author, collected by 2026-12-18, via the author (channel not recorded)
+- Ran it on: not recorded
+- Easy to use? Yes
+- Accurate and useful? Yes
+- Missed anything? No
+- Would be more useful if: more features
+- Evidence: original reply kept by the author
 
 <!-- Copy this block for each response.
 
