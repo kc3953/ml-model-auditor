@@ -55,10 +55,9 @@ Answers are recorded as given. Three friends answered; the date each tried it an
 
 ## Changes made because of feedback
 
-_None yet._
-
 | Feedback | What we changed | Commit | Confirmed with the user? |
 |---|---|---|---|
+| F2: "better UI", then "more user-friendly UI". Offered three concrete options, F2 chose a shorter report. | The report now opens with a "Fix this first" box (the most severe finding and its fix), then one line per finding that expands to show evidence and fix. Summary and limitations are folded away. The downloadable Markdown report is unchanged. The report section on screen went from about 2,100 to about 860 pixels tall for the built-in example. Before: [f2_before.png](docs/feedback/f2_before.png), after: [f2_after.png](docs/feedback/f2_after.png) | [4701170](https://github.com/kc3953/ml-model-auditor/commit/4701170) | Not yet: ask F2 to look at the live app |
 
 <!-- Example of the format (not real): | F1 | Explained severity levels in the report | abc1234 | Yes, date | -->
 

@@ -5,9 +5,9 @@ Status on 2026-12-18. **Done** means verified. **Needs you** means only the proj
 | Criterion | Points | Status |
 |---|---|---|
 | Built | 1 | Done |
-| Shipped | 2 | Deployed; **an outside user needs you** |
+| Shipped | 2 | Done: deployed, and three people other than the author used it |
 | Launch | 1 | Drafts written; **posting needs you** |
-| Listen | 1 | Form and templates ready; **real feedback and a resulting change need you** |
+| Listen | 1 | Done: feedback recorded and one change shipped because of it |
 
 ## Built (1 point)
 
@@ -24,7 +24,7 @@ Status on 2026-12-18. **Done** means verified. **Needs you** means only the proj
 |---|---|---|
 | Deployment configuration | [`requirements.txt`](requirements.txt), [`.streamlit/config.toml`](.streamlit/config.toml), [DEPLOYMENT.md](DEPLOYMENT.md) | Done |
 | Public deployment | https://ml-model-auditor-atkyt2r5hkk5ym95dzkkkt.streamlit.app/ | Live. Built-in example tested logged out on 2026-12-18 in AI agent mode: 4 findings, about 13 s, about $0.001; feedback link works |
-| Runs for someone who is not the author | Acceptance test in [DEPLOYMENT.md](DEPLOYMENT.md); who, when and result: _add here_ | **Needs you:** ask one or two classmates |
+| Runs for someone who is not the author | Three testers, F1 to F3 in [FEEDBACK.md](FEEDBACK.md) | Done |
 
 ## Launch (1 point)
 
@@ -38,5 +38,5 @@ Status on 2026-12-18. **Done** means verified. **Needs you** means only the proj
 | Required | Evidence | Status |
 |---|---|---|
 | Easy way to give feedback | Four questions at the bottom of the app | Done; set `REPO_URL` or `FEEDBACK_URL` so answers reach you |
-| Real feedback collected | [FEEDBACK.md](FEEDBACK.md) | **Needs you:** none yet |
-| A documented change because of it | Table in [FEEDBACK.md](FEEDBACK.md) | **Needs you:** after feedback arrives |
+| Real feedback collected | F1 to F3 in [FEEDBACK.md](FEEDBACK.md); original replies kept by the author | Done |
+| A documented change because of it | Shorter report for F2, commit [4701170](https://github.com/kc3953/ml-model-auditor/commit/4701170), with before/after screenshots in [FEEDBACK.md](FEEDBACK.md) | Done |
